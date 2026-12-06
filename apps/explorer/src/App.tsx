@@ -120,7 +120,7 @@ export const App: React.FC = () => {
         </div>
       </section>
 
-      {/* 5-Tab Navigation */}
+      {/* 6-Tab Navigation */}
       <nav className="tab-nav" aria-label="Explorer sections">
         {tabs.map((tab) => (
           <button

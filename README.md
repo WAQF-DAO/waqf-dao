@@ -112,7 +112,7 @@ Initiated from the live operating ecosystem of **Yayasan Amal Produktif Indonesi
 | `packages/oracle-bridge/` | Pure Python `3.12` stdlib SHA-256 Merkle tree, UU PDP PII shield, PSAK 412 validator & `WaqfAuditRegistry` ABI relayer | `16` unittest cases (`0` failed) + `cast abi-encode` parity | [`packages/oracle-bridge`](./packages/oracle-bridge) |
 | `packages/ai-cio-sentinel/` | 9-point AI CIO Forensic & Shariah Screening engine + deterministic Laya pool triage (`WPUD..WPMAS`) | `17` unittest cases (`0` failed) | [`packages/ai-cio-sentinel`](./packages/ai-cio-sentinel) |
 | `odoo-addons/waqf_dao_oracle/` | Odoo `20.0` / `19.0` (`LGPL-3`) federated Nazhir module with scheduled PSAK 412 Merkle bundling | `python3 -m compileall` & Odoo/oracle Merkle parity | [`odoo-addons/waqf_dao_oracle`](./odoo-addons/waqf_dao_oracle) |
-| `apps/explorer/` | React `19` + TypeScript + Vite institutional portal (`EN`/`ID`), Waterfall Simulator, Digital Hisbah & WebCrypto Verifier | `tsc --noEmit`, `4` Merkle tests, Vite `build` (`dist/`) | [`apps/explorer`](./apps/explorer) |
+| `apps/explorer/` | React `19` + TypeScript + Vite institutional portal (`EN`/`ID`), Waterfall Simulator, Digital Hisbah, 10-Leaf WebCrypto Merkle Verifier & AI CIO Console | `tsc --noEmit`, `7` Merkle/RPC + `6` AI CIO/Triage parity tests, Vite `build` (`dist/`) | [`apps/explorer`](./apps/explorer) |
 | `brand/` | Master SVG/PNG logo suite, 5 Genesis pool emblems, social banners, AI key visuals & A4 executive marketing kit (`ID`/`EN`) | Audited by `audit_hygiene.py` & live in Explorer Brand tab | [`brand`](./brand) |
 | `docs/` | Institutional Whitepapers (`EN` & `ID`), `Fiqh of Code` matrix, `RAK DAO / ADGM` Legal Blueprint & Nazhir Onboarding | Audited against live code & `audit_hygiene.py` | [`docs`](./docs) |
 
@@ -162,7 +162,7 @@ python3 -m cio_sentinel.cli triage "Wakaf Sumur Bor Air Bersih Pelosok"
 cd apps/explorer
 npm install
 npm run typecheck
-npm run test:merkle
+npm run test
 npm run build
 npm run dev
 ```

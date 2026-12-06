@@ -50,7 +50,7 @@ Dokumen ini menyediakan struktur lengkap **12 Slide Presentasi Eksekutif** (*Key
 
 ### Slide 9: Portofolio 5 Kolam Wakaf Genesis (`Epoch 2026-11`)
 - **Layout:** Grid 5 lencana SVG (`pool-wpud.svg` s.d. `pool-wpmas.svg`).
-- **Ringkasan:** `WPUD` (`Rp 532,4 Jt` | `18,02%`), `WPUM` (`Rp 315,0 Jt` | `6,75%` CWLS | `SROI 5,04x`), `WPAIR` (`Rp 268,48 Jt` | `SROI 4,11x`), `WPPAL` (`Rp 154,0 Jt` | `SROI 4,25x`), `WPMAS` (`Rp 135,0 Jt` | `SROI 3,90x`).
+- **Ringkasan:** `WPUD` (`Rp 450,0 Jt` alokasi Epoch · fasilitas penuh Nautera `Rp 832,4 Jt` | `18,02%`), `WPUM` (`Rp 310,0 Jt` | `6,75%` CWLS | `SROI 5,04x`), `WPAIR` (`Rp 284,88 Jt` | `SROI 4,11x`), `WPPAL` (`Rp 210,0 Jt` | `SROI 4,25x`), `WPMAS` (`Rp 150,0 Jt` | `SROI 3,90x`).
 
 ### Slide 10: Perisai AI CIO Sentinel 9-Poin (*Anti-Bad-Project Gate*)
 - **Layout:** Tabel perbandingan merah-vs-hijau (`Nautera PASS 14/100` vs `Highland Biofloc REJECT_NO_GO 92/100`).

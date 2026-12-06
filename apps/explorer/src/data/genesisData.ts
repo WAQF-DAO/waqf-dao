@@ -131,7 +131,7 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     sharePriceIdr: 100_000,
     sroi: 3.85,
     annualYieldPct: 18.02,
-    allocatedPrincipalIdr: 532_400_000,
+    allocatedPrincipalIdr: 450_000_000,
     contractModel: {
       en: 'Hybrid Ijarah Rp 532.4M + Qardh Hasan Rp 300M Working Capital',
       id: 'Hibrida Ijarah Rp 532,4 Jt + Qardh Hasan Modal Kerja Rp 300 Jt',
@@ -143,6 +143,10 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     istibdalAppraisalPct: 108.4,
     waqfFrameworkPhase: 'Qiyam & Fahs',
     highlights: [
+      {
+        en: 'Epoch 2026-11 ledger allocation Rp 450.0M (full Nautera structured RWA deployment: Rp 832.4M = Rp 532.4M Ijarah + Rp 300M Qardh Hasan)',
+        id: 'Alokasi buku besar Epoch 2026-11 Rp 450,0 Jt (total fasilitas RWA Nautera Rp 832,4 Jt = Ijarah Rp 532,4 Jt + Qardh Hasan Rp 300 Jt)',
+      },
       {
         en: 'Principal asset ring-fenced via Ijarah asset lease (zero Mudharabah principal erosion)',
         id: 'Pokok aset dipagari kontrak sewa Ijarah (nol risiko erosi pokok Mudharabah)',
@@ -170,7 +174,7 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     sharePriceIdr: 100_000,
     sroi: 5.04,
     annualYieldPct: 6.75,
-    allocatedPrincipalIdr: 315_000_000,
+    allocatedPrincipalIdr: 310_000_000,
     contractModel: {
       en: 'Sovereign CWLS SWR Series + Collateralized MSME Working Capital',
       id: 'Seri CWLS Negara SWR + Modal Kerja UMKM Terjamin',
@@ -205,7 +209,7 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     sharePriceIdr: 50_000,
     sroi: 4.11,
     annualYieldPct: 9.4,
-    allocatedPrincipalIdr: 268_480_000,
+    allocatedPrincipalIdr: 284_880_000,
     contractModel: {
       en: 'Istisna’ Infrastructure Build + Community O&M Sinking Reserve',
       id: 'Pembangunan Aset Istisna’ + Dana Cadangan Pemeliharaan Komunal',
@@ -240,7 +244,7 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     sharePriceIdr: 50_000,
     sroi: 4.25,
     annualYieldPct: 7.2,
-    allocatedPrincipalIdr: 154_000_000,
+    allocatedPrincipalIdr: 210_000_000,
     contractModel: {
       en: 'Perpetual Ring-Fenced Principal + Restricted Yield Mandate',
       id: 'Pokok Terpagar Abadi + Mandat Penyaluran Hasil Terikat',
@@ -271,7 +275,7 @@ export const GENESIS_POOLS: EndowmentPool[] = [
     sharePriceIdr: 50_000,
     sroi: 3.9,
     annualYieldPct: 8.1,
-    allocatedPrincipalIdr: 135_000_000,
+    allocatedPrincipalIdr: 150_000_000,
     contractModel: {
       en: 'Ijarah Solar Roof + Productive Madrasah Asset Endowment',
       id: 'Ijarah Atap Surya + Wakaf Aset Produktif Madrasah',
@@ -354,7 +358,7 @@ export const CANONICAL_AUDIT_LEAVES: CanonicalAuditLeaf[] = [
     odooModel: 'waqf.custody.cwls',
     erpReference: 'ODOO-20/CWLS-WPUM-SWR-2026',
     payload:
-      '{"custodian":"BWI_Kemenkeu_Registry","doc_id":"CWLS-WPUM-SWR-2026","istibdal_appraisal_pct":102.0,"pool":"WPUM","principal_idr":315000000,"share_price_idr":100000,"sroi":5.04}',
+      '{"custodian":"BWI_Kemenkeu_Registry","doc_id":"CWLS-WPUM-SWR-2026","istibdal_appraisal_pct":102.0,"pool":"WPUM","principal_idr":310000000,"share_price_idr":100000,"sroi":5.04}',
   },
 ];
 

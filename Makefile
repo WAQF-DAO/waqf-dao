@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-export PATH := /root/.foundry/bin:/home/amalproduktif/.nvm/versions/node/v22.23.4/bin:/root/.local/bin:$(PATH)
+export PATH := /root/.foundry/bin:/root/.local/bin:$(PATH)
 
 .PHONY: test test-contracts test-oracle test-sentinel test-odoo build-explorer audit-hygiene
 
@@ -18,7 +18,7 @@ test-odoo:
 	python3 -m compileall -q odoo-addons/waqf_dao_oracle
 
 build-explorer:
-	cd apps/explorer && npm run typecheck && npm run test:merkle && npm run build
+	cd apps/explorer && npm run typecheck && npm run test && npm run build
 
 audit-hygiene:
 	python3 scripts/audit_hygiene.py

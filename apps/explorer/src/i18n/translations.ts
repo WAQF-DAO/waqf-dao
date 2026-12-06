@@ -122,6 +122,20 @@ export const UI_COPY: Record<
       proofArrayLabel: string;
       stepTraceTitle: string;
       oddNodeNote: string;
+      modeGenesisBtn: string;
+      modeCustomBtn: string;
+      downloadBundleBtn: string;
+      l2ManifestTitle: string;
+      rpcToggleBtn: string;
+      rpcRunBtn: string;
+      rpcRegistryLabel: string;
+      rpcEpochIdLabel: string;
+      uupdpBadge: string;
+      customImportTitle: string;
+      customImportHint: string;
+      loadSampleBtn: string;
+      uploadJsonBtn: string;
+      filterAll: string;
     };
     forensic: {
       heading: string;
@@ -136,6 +150,20 @@ export const UI_COPY: Record<
       colBenchmark: string;
       colRejected: string;
       colRule: string;
+      interactiveTitle: string;
+      interactiveSub: string;
+      presetNautera: string;
+      presetConditional: string;
+      presetHighland: string;
+      toggleJsonBtn: string;
+      copyReportBtn: string;
+      downloadVerdictBtn: string;
+      gate1Title: string;
+      gate2Title: string;
+      triageTitle: string;
+      triageSub: string;
+      triageInputLabel: string;
+      matrixSub: string;
     };
     brand: {
       heading: string;
@@ -301,12 +329,27 @@ export const UI_COPY: Record<
       tamperBadge: 'TAMPER DETECTED — ROOT MISMATCH',
       innerHashLabel: '1. Inner Digest: sha256(utf8Bytes(payload))',
       leafHashLabel: '2. Domain-Separated Leaf: sha256(0x00 || inner)',
-      anchoredRootLabel: '3. Anchored On-Chain Merkle Root (5-Leaf Genesis Batch)',
+      anchoredRootLabel: '3. Anchored On-Chain Merkle Root (10-Leaf Epoch 2026-11)',
       computedRootLabel: '4. Recomputed Root from Candidate Leaf + Proof',
       proofArrayLabel: 'Inclusion Proof Siblings',
       stepTraceTitle: 'Step-by-Step Lexicographical Pair Hashing (0x01 || min || max)',
       oddNodeNote:
-        '5-leaf tree exercises odd-node promotion: leaf index 4 (CWLS-WPUM) skips sibling emission at level 0 and level 1 because it is promoted unchanged.',
+        '10-leaf Genesis Epoch 2026-11 exercises odd-node promotion: pair H(8,9) is promoted unchanged across Levels 1 and 2, giving leaves #8 & #9 two siblings while #0–#7 have four.',
+      modeGenesisBtn: 'Genesis Epoch 2026-11 (10 Leaves)',
+      modeCustomBtn: 'Custom Odoo / Oracle JSON',
+      downloadBundleBtn: 'Download Epoch 2026-11 Bundle',
+      l2ManifestTitle: 'Base Sepolia L2 & PSAK 412 Epoch Manifest',
+      rpcToggleBtn: 'On-Chain RPC Check',
+      rpcRunBtn: 'Verify Leaf via Base Sepolia RPC',
+      rpcRegistryLabel: 'WaqfAuditRegistry Address (Base Sepolia 84532)',
+      rpcEpochIdLabel: 'Epoch ID',
+      uupdpBadge: 'UU PDP Salted Commitment · Zero Raw PII',
+      customImportTitle: 'Import Odoo waqf_dao_oracle or Oracle Bridge JSON',
+      customImportHint:
+        'Paste or upload a waqf-dao.genesis-fixture.v1 JSON, { merkle_root, leaf_manifest_json }, or a manifest array to verify every leaf & inclusion proof in WebCrypto.',
+      loadSampleBtn: 'Load Epoch 2026-11 Sample',
+      uploadJsonBtn: 'Upload .json File',
+      filterAll: 'All Leaves',
     },
     forensic: {
       heading: 'AI CIO Forensic Screening Console',
@@ -322,6 +365,23 @@ export const UI_COPY: Record<
       colBenchmark: 'Nautera Benchmark (WPUD)',
       colRejected: 'External Biofloc Proposal',
       colRule: 'Hard Gate Threshold',
+      interactiveTitle: 'Interactive AI CIO 9-Point Proposal Auditor',
+      interactiveSub:
+        'Live deterministic Shariah, biological physics, CAPEX, and RRR engine — identical logic to packages/ai-cio-sentinel.',
+      presetNautera: 'Nautera Benchmark (PASS · 0/100)',
+      presetConditional: 'CAPEX +30% (CONDITIONAL · 12/100)',
+      presetHighland: 'Highland Biofloc (REJECT · 100/100)',
+      toggleJsonBtn: 'Raw Proposal JSON',
+      copyReportBtn: 'Copy Markdown Report',
+      downloadVerdictBtn: 'Download Verdict JSON',
+      gate1Title: 'Gate 1: Shariah, Waterfall & Land Custody',
+      gate2Title: 'Gate 2: Bio-Physics, CAPEX & Financial Forensics',
+      triageTitle: 'Laya System-1 Pool Triage & Zero-Spill Sandbox',
+      triageSub:
+        'Test deterministic bank transfer remark routing across WPUD, WPUM, WPAIR, WPPAL, WPMAS with confidence abstention & entity isolation.',
+      triageInputLabel: 'Transfer Remark / Wakif Memo',
+      matrixSub:
+        'Canonical institutional underwriting reference contrasting Nautera (14/100 manual IC score) against Highland Biofloc (92/100).',
     },
     brand: {
       heading: 'WAQF DAO Brand Identity & Media Kit',
@@ -497,12 +557,27 @@ export const UI_COPY: Record<
       tamperBadge: 'MANIPULASI TERDETEKSI — ROOT TIDAK COCOK',
       innerHashLabel: '1. Hash Internal: sha256(utf8Bytes(payload))',
       leafHashLabel: '2. Hash Daun Berdomain: sha256(0x00 || inner)',
-      anchoredRootLabel: '3. Merkle Root Terjangkar On-Chain (Batch 5 Daun)',
+      anchoredRootLabel: '3. Merkle Root Terjangkar On-Chain (Batch 10 Daun Epoch 2026-11)',
       computedRootLabel: '4. Root Hasil Hitung Ulang (Daun Kandidat + Bukti)',
       proofArrayLabel: 'Array Bukti Inklusi (Sibling)',
       stepTraceTitle: 'Jejak Hashing Pasangan Leksikografis (0x01 || min || max)',
       oddNodeNote:
-        'Pohon 5 daun menguji aturan node ganjil: indeks daun 4 (CWLS-WPUM) melewati emisi sibling di level 0 & 1 karena dipromosikan utuh.',
+        'Pohon 10 daun Epoch 2026-11 menguji promosi node ganjil: pasangan H(8,9) naik utuh melintasi Level 1 dan 2, sehingga daun #8 & #9 memiliki 2 sibling sedangkan #0–#7 memiliki 4 sibling.',
+      modeGenesisBtn: 'Epoch Genesis 2026-11 (10 Daun)',
+      modeCustomBtn: 'Impor JSON Odoo / Oracle',
+      downloadBundleBtn: 'Unduh Bundel Epoch 2026-11',
+      l2ManifestTitle: 'Manifes Base Sepolia L2 & Epoch PSAK 412',
+      rpcToggleBtn: 'Uji RPC On-Chain',
+      rpcRunBtn: 'Verifikasi Daun via RPC Base Sepolia',
+      rpcRegistryLabel: 'Alamat WaqfAuditRegistry (Base Sepolia 84532)',
+      rpcEpochIdLabel: 'ID Epoch',
+      uupdpBadge: 'Komitmen Salted UU PDP · Nol PII Mentah',
+      customImportTitle: 'Impor JSON Odoo waqf_dao_oracle atau Oracle Bridge',
+      customImportHint:
+        'Tempel atau unggah JSON waqf-dao.genesis-fixture.v1, { merkle_root, leaf_manifest_json }, atau array manifes untuk memverifikasi seluruh daun & bukti inklusi via WebCrypto.',
+      loadSampleBtn: 'Muat Contoh Epoch 2026-11',
+      uploadJsonBtn: 'Unggah Berkas .json',
+      filterAll: 'Semua Daun',
     },
     forensic: {
       heading: 'Konsol Skrining Forensik AI CIO',
@@ -518,6 +593,23 @@ export const UI_COPY: Record<
       colBenchmark: 'Benchmark Nautera (WPUD)',
       colRejected: 'Proposal Bioflok Eksternal',
       colRule: 'Ambang Batas Keras',
+      interactiveTitle: 'Auditor Proposal Interaktif AI CIO 9-Poin',
+      interactiveSub:
+        'Mesin deterministik Syariah, fisika biologi, CAPEX, dan RRR secara langsung — paritas 100% dengan packages/ai-cio-sentinel.',
+      presetNautera: 'Benchmark Nautera (PASS · 0/100)',
+      presetConditional: 'CAPEX +30% (CONDITIONAL · 12/100)',
+      presetHighland: 'Bioflok Dataran Tinggi (REJECT · 100/100)',
+      toggleJsonBtn: 'JSON Proposal Mentah',
+      copyReportBtn: 'Salin Laporan Markdown',
+      downloadVerdictBtn: 'Unduh JSON Putusan',
+      gate1Title: 'Gerbang 1: Syariah, Waterfall & Legal Lahan',
+      gate2Title: 'Gerbang 2: Bio-Fisika, CAPEX & Forensik Finansial',
+      triageTitle: 'Triage Kolam Laya System-1 & Penjaga Zero-Spill',
+      triageSub:
+        'Uji perutean deterministik catatan transfer bank ke WPUD, WPUM, WPAIR, WPPAL, WPMAS lengkap dengan ambang abstensi & isolasi entitas.',
+      triageInputLabel: 'Catatan Transfer / Berita Wakif',
+      matrixSub:
+        'Referensi uji tuntas institusional kanonik yang membandingkan Nautera (skor IC 14/100) dengan Bioflok Dataran Tinggi (92/100).',
     },
     brand: {
       heading: 'Identitas Brand & Kit Pemasaran WAQF DAO',

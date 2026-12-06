@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
+import { GENESIS_POOLS } from '../src/data/genesisData.ts';
+import { GENESIS_EPOCH_2026_11 } from '../src/data/genesisEpoch202611.ts';
+import {
+  encodeVerifyNotarizedLeafCalldata,
+  functionSelector,
+  keccak256Hex,
+} from '../src/utils/evmRpc.ts';
 import {
   computeLeafHash,
   computeMerkleRoot,
@@ -94,4 +103,105 @@ test('all tree sizes 1..9 verify every leaf and reject tampering', async () => {
       assert.equal(trace.computedRoot, root);
     }
   }
+});
+
+interface FixtureLeaf {
+  index: number;
+  leaf_type: string;
+  canonical_json: string;
+  leaf_hash: string;
+  proof: string[];
+}
+
+interface GenesisFixture {
+  epoch_code: string;
+  merkle_root: string;
+  leaf_count: number;
+  pool_allocations_idr: Record<string, number>;
+  psak412_metrics: {
+    total_assets_idr: number;
+  };
+  leaves: FixtureLeaf[];
+}
+
+function loadGenesisFixture(): GenesisFixture {
+  const fixturePath = resolve(
+    import.meta.dirname,
+    '../../../packages/oracle-bridge/fixtures/genesis_epoch_2026_11.json',
+  );
+  return JSON.parse(readFileSync(fixturePath, 'utf8')) as GenesisFixture;
+}
+
+test('GENESIS_EPOCH_2026_11 matches 10-leaf oracle fixture bit-for-bit and verifies via WebCrypto', async () => {
+  const fixture = loadGenesisFixture();
+  assert.equal(GENESIS_EPOCH_2026_11.epochCode, fixture.epoch_code);
+  assert.equal(GENESIS_EPOCH_2026_11.leafCount, 10);
+  assert.equal(GENESIS_EPOCH_2026_11.leaves.length, fixture.leaves.length);
+  assert.equal(GENESIS_EPOCH_2026_11.merkleRoot, fixture.merkle_root);
+
+  const computedLeaves = await Promise.all(
+    GENESIS_EPOCH_2026_11.leaves.map((leaf) => computeLeafHash(leaf.canonicalJson)),
+  );
+  const computedRoot = await computeMerkleRoot(computedLeaves);
+  assert.equal(computedRoot, fixture.merkle_root);
+
+  for (let i = 0; i < fixture.leaves.length; i++) {
+    const fLeaf = fixture.leaves[i];
+    const tsLeaf = GENESIS_EPOCH_2026_11.leaves[i];
+    assert.equal(tsLeaf.index, fLeaf.index);
+    assert.equal(tsLeaf.leafType, fLeaf.leaf_type);
+    assert.equal(tsLeaf.canonicalJson, fLeaf.canonical_json);
+    assert.equal(tsLeaf.leafHash, fLeaf.leaf_hash);
+    assert.equal(computedLeaves[i], fLeaf.leaf_hash);
+    assert.deepEqual(tsLeaf.proof, fLeaf.proof);
+
+    const generatedProof = await generateInclusionProof(computedLeaves, i);
+    assert.deepEqual(generatedProof, fLeaf.proof);
+
+    const trace = await tracePayloadVerification(
+      fixture.merkle_root,
+      tsLeaf.canonicalJson,
+      tsLeaf.proof,
+    );
+    assert.equal(trace.verified, true);
+    assert.equal(trace.computedRoot, fixture.merkle_root);
+
+    const tampered = await tracePayloadVerification(
+      fixture.merkle_root,
+      `${tsLeaf.canonicalJson} `,
+      tsLeaf.proof,
+    );
+    assert.equal(tampered.verified, false);
+  }
+});
+
+test('GENESIS_POOLS allocations match Epoch 2026-11 fixture and sum to 1,404,880,000 IDR', () => {
+  const fixture = loadGenesisFixture();
+  assert.equal(GENESIS_POOLS.length, 5);
+  let total = 0;
+  for (const pool of GENESIS_POOLS) {
+    assert.equal(
+      pool.allocatedPrincipalIdr,
+      fixture.pool_allocations_idr[pool.id],
+      `Pool ${pool.id} principal allocation mismatch`,
+    );
+    total += pool.allocatedPrincipalIdr;
+  }
+  assert.equal(total, 1_404_880_000);
+  assert.equal(total, fixture.psak412_metrics.total_assets_idr);
+});
+
+test('evmRpc Keccak-256 selectors and verifyNotarizedLeaf ABI calldata encoding', () => {
+  assert.equal(
+    keccak256Hex(''),
+    '0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470',
+  );
+  assert.equal(functionSelector('transfer(address,uint256)'), '0xa9059cbb');
+
+  const leaf = GENESIS_EPOCH_2026_11.leaves[0];
+  const calldata = encodeVerifyNotarizedLeafCalldata(0, leaf.leafHash, leaf.proof);
+  assert.ok(calldata.startsWith(functionSelector('verifyNotarizedLeaf(uint256,bytes32,bytes32[])')));
+  // 4-byte selector (10 chars with 0x) + (3 head words + 1 length word + 4 proof words) * 64 chars
+  assert.equal(calldata.length, 10 + (3 + 1 + leaf.proof.length) * 64);
+  assert.ok(calldata.includes(leaf.leafHash.slice(2)));
 });
