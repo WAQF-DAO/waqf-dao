@@ -47,10 +47,10 @@ Before touching production smart contracts, each prospective Nazhir completes fo
 
 ## 3. Step 2 — Spin Up `npo-odoo-docker` with `waqf_dao_oracle`
 
-Every federated Nazhir runs an isolated ERP node using **Odoo 20.0** (compatible with **Odoo 19.0**) inside `npo-odoo-docker`, mounting the open-source [`odoo-addons/waqf_dao_oracle`](file:///root/waqf-dao/odoo-addons/waqf_dao_oracle/__manifest__.py) module.
+Every federated Nazhir runs an isolated ERP node using **Odoo 20.0** (compatible with **Odoo 19.0**) inside `npo-odoo-docker`, mounting the open-source [`odoo-addons/waqf_dao_oracle`](../odoo-addons/waqf_dao_oracle) module.
 
 ### 3.1 Verify Prerequisite Odoo Modules
-Per [`odoo-addons/waqf_dao_oracle/__manifest__.py`](file:///root/waqf-dao/odoo-addons/waqf_dao_oracle/__manifest__.py), ensure your Odoo database includes:
+Per [`odoo-addons/waqf_dao_oracle/__manifest__.py`](../odoo-addons/waqf_dao_oracle/__manifest__.py), ensure your Odoo database includes:
 - `base`
 - `mail`
 - `waqf_core`
@@ -87,14 +87,14 @@ docker compose exec odoo odoo \
 
 Restart the container (`docker compose restart odoo`). Once installed:
 - Navigate to **WAQF DAO Oracle -> PSAK 412 Notarizations**.
-- Monthly draft automation is pre-configured by [`ir_cron_data.xml`](file:///root/waqf-dao/odoo-addons/waqf_dao_oracle/data/ir_cron_data.xml) (`WAQF DAO: Prepare Monthly PSAK 412 Merkle Notarization Draft`), which runs `_cron_prepare_monthly_notarization()` every month.
-- **Role Access Integrity ([`ir.model.access.csv`](file:///root/waqf-dao/odoo-addons/waqf_dao_oracle/security/ir.model.access.csv)):** Regular finance users (`base.group_user`) have read/write/create permissions (`perm_unlink = 0`) so notarized audit records cannot be silently deleted; only `base.group_system` holds unlink control for pre-publication draft maintenance.
+- Monthly draft automation is pre-configured by [`ir_cron_data.xml`](../odoo-addons/waqf_dao_oracle/data/ir_cron_data.xml) (`WAQF DAO: Prepare Monthly PSAK 412 Merkle Notarization Draft`), which runs `_cron_prepare_monthly_notarization()` every month.
+- **Role Access Integrity ([`ir.model.access.csv`](../odoo-addons/waqf_dao_oracle/security/ir.model.access.csv)):** Regular finance users (`base.group_user`) have read/write/create permissions (`perm_unlink = 0`) so notarized audit records cannot be silently deleted; only `base.group_system` holds unlink control for pre-publication draft maintenance.
 
 ---
 
 ## 4. Step 3 — Protect Donor Privacy under UU PDP (`Law No. 27/2022`) & GDPR
 
-Public auditability must never compromise personal data protection. Both [`merkle_stdlib.py`](file:///root/waqf-dao/odoo-addons/waqf_dao_oracle/models/merkle_stdlib.py) (inside Odoo) and [`privacy_shield.py`](file:///root/waqf-dao/packages/oracle-bridge/waqf_oracle/privacy_shield.py) (inside the CLI bridge) enforce **zero raw PII leakage** through three deterministic layers:
+Public auditability must never compromise personal data protection. Both [`merkle_stdlib.py`](../odoo-addons/waqf_dao_oracle/models/merkle_stdlib.py) (inside Odoo) and [`privacy_shield.py`](../packages/oracle-bridge/waqf_oracle/privacy_shield.py) (inside the CLI bridge) enforce **zero raw PII leakage** through three deterministic layers:
 
 1. **Key-Level PII Stripping (`RAW_PII_KEYS`):** Recursively deletes keys including `wakif_name`, `wakif_nik`, `wakif_phone`, `wakif_email`, `wakif_address`, `nik`, `phone`, `mobile`, `email`, `address`, `donor_name`, `donor_nik`, `donor_phone`, and `donor_email`.
 2. **Regex Redaction (`scrub_text`):** Replaces any accidental inline 16-digit Indonesian `NIK` (`[REDACTED_NIK]`), phone numbers (`[REDACTED_PHONE]`), and emails (`[REDACTED_EMAIL]`), while throwing `ZeroSpillViolationError` / `ValueError` if forbidden entity isolation phrases or secret credential patterns (GitHub token prefixes, PEM private-key blocks, or API key prefixes) appear.
@@ -138,7 +138,7 @@ Inside **WAQF DAO Oracle -> PSAK 412 Notarizations**, Odoo's `@api.constrains` (
 Auditors and peer Nazhir reviewers can also verify exported epoch fixtures offline from the terminal:
 
 ```bash
-export PYTHONPATH=/root/waqf-dao/packages/oracle-bridge
+export PYTHONPATH="$(pwd)/packages/oracle-bridge"
 python3 -m waqf_oracle.cli verify-fixture \
   --fixture packages/oracle-bridge/fixtures/genesis_epoch_2026_11.json
 ```
@@ -154,7 +154,7 @@ Before any federated Nazhir submits an investment or productive RWA proposal to 
 ### 6.1 Running the Forensic CLI Locally
 
 ```bash
-export PYTHONPATH=/root/waqf-dao/packages/ai-cio-sentinel
+export PYTHONPATH="$(pwd)/packages/ai-cio-sentinel"
 
 # Benchmark passing reference (Nautera Vannamei RWA) -> PASS (Risk Score 0.0 / Benchmark 14/100)
 python3 -m cio_sentinel.cli audit \

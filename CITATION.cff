@@ -3,9 +3,10 @@ message: "If you use or reference this protocol, whitepaper, or smart contract s
 title: "WAQF DAO: Institutional On-Chain Endowment Protocol under AAOIFI SS 60, PSAK 412, and Digital Hisbah Governance"
 type: software
 version: 0.1.0
-date-released: 2026-11-18
+date-released: 2026-12-05
 license: Apache-2.0
-repository-code: "https://github.com/ridloabelian/waqf-dao"
+repository-code: "https://github.com/WAQF-DAO/waqf-dao"
+url: "https://waqf-dao-explorer.pages.dev"
 authors:
   - family-names: Abelian
     given-names: Ridlo

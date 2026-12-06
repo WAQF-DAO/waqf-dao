@@ -272,7 +272,7 @@ sequenceDiagram
 
 ## 6. Dual-Nexus Legal Wrapper & Regulatory Compliance
 
-To avoid both **Finterra's domestic title conflict** and **Unwrapped DAO general partnership liability**, WAQF DAO operates under a **Dual-Nexus Legal Wrapper** (detailed operationally in [`LEGAL_DUAL_NEXUS_BLUEPRINT.md`](file:///root/waqf-dao/docs/LEGAL_DUAL_NEXUS_BLUEPRINT.md)):
+To avoid both **Finterra's domestic title conflict** and **Unwrapped DAO general partnership liability**, WAQF DAO operates under a **Dual-Nexus Legal Wrapper** (detailed operationally in [`LEGAL_DUAL_NEXUS_BLUEPRINT.md`](./LEGAL_DUAL_NEXUS_BLUEPRINT.md)):
 
 1. **International Protocol & DAO Nexus (`RAK DAO DARe CLG` or `ADGM DLT Foundation`):**
    - Houses the open-source protocol codebase, cross-border governance tooling, non-profit ecosystem grants, and contributor liability shields.
