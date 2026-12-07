@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test:merkle": "node --experimental-strip-types tests/merkleVerify.test.ts",
     "test:sentinel": "node --experimental-strip-types tests/cioSentinel.test.ts",
-    "test": "npm run test:merkle && npm run test:sentinel"
+    "test:rpc": "node --experimental-strip-types tests/baseSepoliaRpc.test.ts",
+    "test": "npm run test:merkle && npm run test:sentinel && npm run test:rpc"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

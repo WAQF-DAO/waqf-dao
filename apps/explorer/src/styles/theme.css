@@ -1031,6 +1031,58 @@ body {
   transition: width 0.2s ease;
 }
 
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.telemetry-tile {
+  background: rgba(6, 17, 14, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+}
+
+.telemetry-tile__label {
+  font-size: 0.71rem;
+  color: var(--text-light-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.telemetry-tile__value {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  word-break: break-word;
+}
+
+.telemetry-tile__sub {
+  margin-top: 3px;
+  font-size: 0.71rem;
+  color: var(--text-light-muted);
+}
+
+.manifest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.manifest-card {
+  background: rgba(6, 17, 14, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 @media (max-width: 820px) {
   .form-grid-2,
   .form-grid-3 {

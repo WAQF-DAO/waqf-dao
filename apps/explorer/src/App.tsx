@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Activity,
   Award,
@@ -7,12 +7,15 @@ import {
   Landmark,
   Layers,
   Palette,
+  Radio,
   Scale,
   ShieldCheck,
   Vote,
 } from 'lucide-react';
+import baseSepoliaManifestRaw from './data/baseSepoliaManifest.json';
 import { Lang } from './data/genesisData';
 import { UI_COPY } from './i18n/translations';
+import { rpcCall } from './utils/baseSepoliaRpc';
 import { WaqfLogoMark } from './components/WaqfLogoMark';
 import { TabVaults } from './components/TabVaults';
 import { TabWaterfall } from './components/TabWaterfall';
@@ -26,6 +29,23 @@ type ActiveTab = 'vaults' | 'waterfall' | 'hisbah' | 'merkle' | 'forensic' | 'br
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Lang>('en');
   const [activeTab, setActiveTab] = useState<ActiveTab>('vaults');
+  const [liveBlockNumber, setLiveBlockNumber] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    rpcCall<string>(baseSepoliaManifestRaw.rpcUrl, 'eth_blockNumber', [], 5000)
+      .then((hexBlock) => {
+        if (active) {
+          setLiveBlockNumber(Number(BigInt(hexBlock)));
+        }
+      })
+      .catch(() => {
+        // Non-fatal: header pill degrades cleanly to static chain ID label
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const copy = UI_COPY[lang];
 
@@ -60,6 +80,12 @@ export const App: React.FC = () => {
           <span className="header-pill header-pill--emerald">
             <ShieldCheck size={14} />
             {copy.auditBadge}
+          </span>
+          <span className="header-pill mono">
+            <Radio size={13} color={liveBlockNumber !== null ? '#6ee7b7' : '#ecc774'} />
+            {liveBlockNumber !== null
+              ? `Base Sepolia • #${liveBlockNumber.toLocaleString('en-US')}`
+              : 'Base Sepolia (84532)'}
           </span>
 
           <div className="lang-switch" role="group" aria-label="Language switcher">

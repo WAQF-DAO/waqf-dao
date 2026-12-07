@@ -18,6 +18,7 @@ import {
 } from '../data/genesisData';
 import { UI_COPY } from '../i18n/translations';
 import { formatIdr, formatPct } from '../utils/formatters';
+import { LiveBaseSepoliaPanel } from './LiveBaseSepoliaPanel';
 
 interface TabVaultsProps {
   lang: Lang;
@@ -108,6 +109,9 @@ export const TabVaults: React.FC<TabVaultsProps> = ({ lang }) => {
           </table>
         </div>
       </div>
+
+      {/* Live Base Sepolia L2 Telemetry & Rollout Readiness */}
+      <LiveBaseSepoliaPanel lang={lang} />
 
       {/* 5 Genesis Endowment Pools */}
       <div className="dark-panel">

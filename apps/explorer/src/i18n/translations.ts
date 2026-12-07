@@ -106,6 +106,32 @@ export const UI_COPY: Record<
       voteCol: string;
       capturedBadge: string;
     };
+    baseSepolia: {
+      panelTitle: string;
+      panelSubtitle: string;
+      refreshBtn: string;
+      rpcEndpointLabel: string;
+      chainLabel: string;
+      blockLabel: string;
+      gasLabel: string;
+      latencyLabel: string;
+      deployerTitle: string;
+      balanceLabel: string;
+      requiredGasLabel: string;
+      statusAwaiting: string;
+      statusFunded: string;
+      statusDeployed: string;
+      contractsTitle: string;
+      pendingBadge: string;
+      inspectorTitle: string;
+      inspectorSubtitle: string;
+      contractTypeLabel: string;
+      contractAddrPlaceholder: string;
+      inspectBtn: string;
+      noBytecodeMsg: string;
+      rpcOfflineMsg: string;
+      genesisRootLabel: string;
+    };
     merkle: {
       heading: string;
       subheading: string;
@@ -316,6 +342,34 @@ export const UI_COPY: Record<
       effectiveWeightCol: 'Effective Weight',
       voteCol: 'Stance',
       capturedBadge: 'CAPTURED TO PRINCIPAL',
+    },
+    baseSepolia: {
+      panelTitle: 'Base Sepolia L2 Live Telemetry & Rollout Readiness',
+      panelSubtitle:
+        'Direct JSON-RPC 2.0 inspection of Chain ID 84532, deployer funding status, 7-contract manifest, and live on-chain state.',
+      refreshBtn: 'Refresh Live RPC',
+      rpcEndpointLabel: 'JSON-RPC Endpoint',
+      chainLabel: 'Network / Chain ID',
+      blockLabel: 'Latest Block Height',
+      gasLabel: 'Base Fee / Gas Price',
+      latencyLabel: 'RPC Latency',
+      deployerTitle: 'Deployer Wallet & Broadcast Readiness',
+      balanceLabel: 'Live Testnet Balance',
+      requiredGasLabel: 'Estimated 7-Contract Deploy Gas',
+      statusAwaiting: 'Awaiting Testnet ETH (< 0.0005 ETH min)',
+      statusFunded: 'Funded — Ready for Foundry Broadcast',
+      statusDeployed: 'Deployed & Genesis Epoch Notarized',
+      contractsTitle: '7-Contract Protocol Suite Manifest (Base Sepolia)',
+      pendingBadge: 'Awaiting Broadcast',
+      inspectorTitle: 'Live On-Chain Contract Reader (WaqfAuditRegistry & WaqfPrincipalVault)',
+      inspectorSubtitle:
+        'Query any deployed Base Sepolia contract address directly via eth_getCode & eth_call without external SDKs.',
+      contractTypeLabel: 'Contract Interface',
+      contractAddrPlaceholder: '0x... deployed Base Sepolia address',
+      inspectBtn: 'Inspect On-Chain',
+      noBytecodeMsg: 'No bytecode found at this address on Base Sepolia (EOA or undeployed).',
+      rpcOfflineMsg: 'Unable to reach Base Sepolia RPC endpoint.',
+      genesisRootLabel: 'Canonical Epoch 2026-11 Merkle Root',
     },
     merkle: {
       heading: 'Odoo 20.0 ERP Merkle Audit Verifier',
@@ -544,6 +598,34 @@ export const UI_COPY: Record<
       effectiveWeightCol: 'Bobot Efektif',
       voteCol: 'Sikap',
       capturedBadge: 'DIALIRKAN KE POKOK',
+    },
+    baseSepolia: {
+      panelTitle: 'Telemetri Langsung Base Sepolia L2 & Kesiapan Rollout',
+      panelSubtitle:
+        'Pembacaan JSON-RPC 2.0 langsung untuk Chain ID 84532, saldo dompet deployer, manifes 7 kontrak, dan inspeksi state on-chain.',
+      refreshBtn: 'Segarkan RPC Live',
+      rpcEndpointLabel: 'Endpoint JSON-RPC',
+      chainLabel: 'Jaringan / Chain ID',
+      blockLabel: 'Tinggi Blok Terbaru',
+      gasLabel: 'Biaya Gas Saat Ini',
+      latencyLabel: 'Latensi RPC',
+      deployerTitle: 'Dompet Deployer & Kesiapan Broadcast',
+      balanceLabel: 'Saldo Testnet Live',
+      requiredGasLabel: 'Estimasi Gas Deploy 7 Kontrak',
+      statusAwaiting: 'Menunggu Testnet ETH (< 0,0005 ETH min)',
+      statusFunded: 'Terdanai — Siap Broadcast Foundry',
+      statusDeployed: 'Terdeploy & Epoch Genesis Ternotarisasi',
+      contractsTitle: 'Manifes 7 Kontrak Protokol (Base Sepolia)',
+      pendingBadge: 'Menunggu Broadcast',
+      inspectorTitle: 'Pembaca Kontrak On-Chain Live (WaqfAuditRegistry & WaqfPrincipalVault)',
+      inspectorSubtitle:
+        'Periksa alamat kontrak Base Sepolia langsung melalui eth_getCode & eth_call tanpa SDK eksternal.',
+      contractTypeLabel: 'Antarmuka Kontrak',
+      contractAddrPlaceholder: '0x... alamat kontrak Base Sepolia',
+      inspectBtn: 'Periksa On-Chain',
+      noBytecodeMsg: 'Belum ada bytecode di alamat ini pada Base Sepolia (EOA atau belum dideploy).',
+      rpcOfflineMsg: 'Gagal menghubungi endpoint RPC Base Sepolia.',
+      genesisRootLabel: 'Merkle Root Kanonik Epoch 2026-11',
     },
     merkle: {
       heading: 'Verifikator Audit Merkle ERP Odoo 20.0',
